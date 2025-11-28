@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Tahreem Mushtaq</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #0E0F16;
+  --card: #1F1728;
+  --accent: #7B61FF;      /* purple neon */
+  --accent-2: #00E5FF;    /* cyan neon */
+  --text-dark: #E6EDF3;
+  --text-light: #B8C2CF;
+  --muted: #A9B2BF;
+  --shadow: rgba(0,0,0,0.6);
+}
+
+/* base */
+*{box-sizing:border-box}
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:
+    radial-gradient(900px 420px at 8% 8%, rgba(123,97,255,0.05), transparent 8%),
+    radial-gradient(900px 420px at 92% 92%, rgba(0,229,255,0.03), transparent 8%),
+    var(--bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* nav */
+nav {
+  display:flex;
+  justify-content:center;
+  padding:18px 0;
+  gap:12px;
+}
+nav a {
+  text-decoration:none;
+  padding:10px 20px;
+  background: linear-gradient(180deg, var(--accent) 0%, #A084FF 100%);
+  color:#fff;
+  border-radius:12px;
+  font-weight:600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.22s;
+  box-shadow: 0 8px 26px rgba(123,97,255,0.12);
+}
+nav a:hover {
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px rgba(123,97,255,0.18);
+  opacity:0.98;
+}
+
+/* container */
+.container {
+  max-width:1000px;
+  margin:auto;
+  padding:50px 20px;
+}
+
+/* intro card */
+.intro {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:40px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)), var(--card);
+  border-radius:20px;
+  padding:36px;
+  box-shadow:0 18px 48px var(--shadow);
+  transition: transform 0.35s cubic-bezier(.2,.9,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  border: 1px solid rgba(123,97,255,0.04);
+  position:relative;
+  overflow:visible;
+}
+
+/* neon halo on hover */
+.intro:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 48px 120px rgba(0,0,0,0.6), 0 0 36px rgba(123,97,255,0.10);
+  border-color: rgba(123,97,255,0.18);
+}
+
+/* profile image */
+.intro img {
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid linear-gradient(90deg,var(--accent),var(--accent-2));
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 0 18px rgba(123,97,255,0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+/* image hover lift + glow */
+.intro img:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 36px 110px rgba(0,0,0,0.66), 0 0 36px rgba(0,229,255,0.08);
+  filter: saturate(1.05);
+}
+
+/* text block */
+.intro-content {
+  flex:1 1 380px;
+  min-width:240px;
+}
+
+/* name style with subtle neon */
+h1 {
+  margin:0 0 12px;
+  font-size:36px;
+  color:var(--text-dark);
+  text-shadow: 0 0 8px rgba(123,97,255,0.06);
+  display:inline-block;
+  transition: text-shadow 0.28s ease, transform 0.28s ease;
+}
+.intro:hover h1 {
+  text-shadow: 0 0 20px rgba(123,97,255,0.9), 0 0 36px rgba(0,229,255,0.06);
+  transform: translateY(-2px);
+}
+
+/* description */
+p {
+  font-size:17px;
+  line-height:1.6;
+  color:var(--text-light);
+  margin:0;
+}
+
+/* small bio tag */
+.bio-tags {
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.tag {
+  background: linear-gradient(90deg, rgba(123,97,255,0.08), rgba(0,229,255,0.04));
+  color:var(--text-light);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+  border:1px solid rgba(123,97,255,0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.tag:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(123,97,255,0.12);
+}
+
+/* small accent underline */
+.intro::after{
+  content:"";
+  position:absolute;
+  left:36px;
+  right:36px;
+  bottom:-14px;
+  height:6px;
+  border-radius:6px;
+  background: linear-gradient(90deg, transparent, rgba(123,97,255,0.12), rgba(0,229,255,0.08), transparent);
+  opacity:0;
+  transform: translateY(6px);
+  transition: all .35s ease;
+}
+.intro:hover::after{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* responsive */
+@media(max-width:860px) {
+  .intro { padding:24px; gap:20px; }
+  .intro img { width:200px; height:200px; border-width:5px; }
+  h1 { font-size:28px; }
+}
+@media(max-width:560px) {
+  .container { padding:28px 14px; }
+  .intro { flex-direction:column; text-align:center; padding:22px; }
+  .intro img { width:180px; height:180px; }
+  .intro-content { width:100%; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">About Me</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <div class="intro" role="region" aria-label="About Tahreem Mushtaq">
+    <img src="myphoto.jpg" alt="Tahreem Mushtaq">
+    <div class="intro-content">
+      <h1>Tahreem Mushtaq</h1>
+      <p>Hello! I'm Tahreem Mushtaq, a student at Kinnaird College for Women University (Computer Science). I enjoy learning new skills, expressing creativity, and building modern, elegant websites. My focus is on HTML and CSS to create visually appealing, clean web designs.</p>
+
+      <div class="bio-tags" aria-hidden="false">
+        <span class="tag"><i class="fas fa-code" style="margin-right:6px;"></i>HTML &amp; CSS</span>
+        <span class="tag"><i class="fas fa-paint-brush" style="margin-right:6px;"></i>Design</span>
+        <span class="tag"><i class="fas fa-graduation-cap" style="margin-right:6px;"></i>Student</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact Us | Tahreem Mushtaq</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+:root{
+  --bg:#0F1220;
+  --panel:#0F1624;
+  --card:#FFFFFF;
+  --page-text:#E6EDF3;
+  --accent:#7B61FF;     /* purple neon */
+  --accent-2:#00E5FF;   /* cyan neon */
+  --muted:#B7C0CC;
+  --shadow: rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:
+    radial-gradient(800px 400px at 8% 8%, rgba(123,97,255,0.06), transparent 8%),
+    radial-gradient(800px 420px at 92% 92%, rgba(0,229,255,0.03), transparent 8%),
+    var(--bg);
+  color:var(--page-text);
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:820px;
+  margin:60px auto;
+  padding:20px;
+  text-align:center;
+}
+
+/* tabs */
+.tabs{
+  margin-bottom:28px;
+}
+.tabs a{
+  text-decoration:none;
+  padding:10px 18px;
+  margin-right:12px;
+  border-radius:8px;
+  background:linear-gradient(180deg,var(--accent), #A084FF);
+  color:#fff;
+  font-weight:600;
+  display:inline-block;
+  transition: transform .28s ease, box-shadow .28s ease, opacity .2s;
+  box-shadow:0 8px 24px rgba(123,97,255,0.12);
+}
+.tabs a:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px rgba(123,97,255,0.18);
+  opacity:0.98;
+}
+
+/* contact card */
+.contact-card{
+  background:var(--card);
+  color:#0F1624;
+  padding:28px;
+  border-radius:16px;
+  max-width:640px;
+  margin:0 auto;
+  position:relative;
+  overflow:visible;
+  transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s ease, border-color .35s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  border:1px solid rgba(123,97,255,0.04);
+}
+
+/* neon halo on hover */
+.contact-card:hover{
+  transform: translateY(-12px);
+  box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 36px rgba(123,97,255,0.12);
+  border-color: rgba(123,97,255,0.22);
+}
+
+/* subtle neon bar */
+.contact-card::before{
+  content:"";
+  position:absolute;
+  left:20px;
+  right:20px;
+  top:-10px;
+  height:6px;
+  border-radius:6px;
+  background: linear-gradient(90deg, transparent, rgba(123,97,255,0.22), rgba(0,229,255,0.18), transparent);
+  opacity:0;
+  transform: translateY(6px);
+  transition: all .35s ease;
+}
+.contact-card:hover::before{
+  opacity:1;
+  transform: translateY(0);
+}
+
+.contact-card p{
+  font-size:18px;
+  margin:14px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+/* icons */
+.contact-card i{
+  font-size:20px;
+  width:34px;
+  height:34px;
+  display:inline-grid;
+  place-items:center;
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.06));
+  color:var(--accent);
+  transition: transform .22s ease, text-shadow .22s ease;
+}
+
+/* icon hover */
+.contact-card p:hover i{
+  transform: translateY(-4px) scale(1.06);
+  text-shadow: 0 0 12px rgba(123,97,255,0.9), 0 0 20px rgba(0,229,255,0.12);
+}
+
+/* small footer caption */
+.caption{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* responsive */
+@media(max-width:560px){
+  .container{ margin:30px 18px; }
+  .contact-card p{ font-size:16px; flex-direction:column; gap:8px; }
+  .tabs a{ padding:8px 12px; margin-right:8px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="tabs">
+    <a href="index.html">About Us</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="contact-card" role="region" aria-label="Contact information">
+    <p><i class="fas fa-envelope"></i> tehreemmushtaq799@gmail.com</p>
+    <p><i class="fas fa-phone"></i> 0311-7366530</p>
+    <div class="caption">Feel free to reach out — I usually respond within a day.</div>
+  </div>
+</div>
+</body>
+</html>
